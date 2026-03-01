@@ -1,0 +1,682 @@
+#
+# Options
+#
+IN --help
+OUT $USAGE
+IN -h
+OUT $USAGE
+IN --Z
+ERR usage: analyze_output.py [-h] [--source SOURCE] [--debug]
+ERR analyze_output.py: error: unrecognized arguments: --Z
+ERR 
+RTC 2
+#
+# Bad source file
+#
+IN --source nonexistent-file
+ERR Error: Can't open source file
+ERR 
+#
+# Empty input (OK)
+#
+IN 
+OUT Result: 0 problems 0 proven 0 not proven
+OUT 
+#
+# No theorem list
+#
+IN 
+FIN Trying p
+OUT Result: 1 problems 0 proven 0 not proven
+OUT 
+ERR Error: input file ended in the middle of a problem
+ERR 
+#
+# No proof found/not found message
+#
+IN 
+FIN Trying p
+FIN Starting theorem list:
+FIN End theorem list
+OUT Result: 1 problems 0 proven 0 not proven
+OUT 
+ERR Error: input file ended in the middle of a problem
+ERR 
+#
+# Syntax error in expression to prove
+#
+IN 
+FIN Trying ( (p -> p) )
+OUT Result: 0 problems 0 proven 0 not proven
+OUT 
+ERR Error: Can't parse expression to prove
+ERR 
+#
+# Syntax error in theorem list (we continue anyway)
+#
+IN 
+FIN Trying p
+FIN Starting theorem list:
+FIN ( (A -> A ))
+FIN End theorem list
+FIN Proof not found
+OUT Not proven: p
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error: Can't parse theorem in theorem list
+ERR 
+#
+# OK, not proven
+#
+IN 
+FIN Trying p
+FIN Starting theorem list:
+FIN End theorem list
+FIN Proof not found
+OUT Not proven: p
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+#
+# OK, proven (1-step substitution proof)
+#
+IN --source analyze_output.test-input
+OUT Proven: ( ( p -> ~ p ) -> ~ p )
+OUT Proof:
+OUT      substitution using axiom or theorem ( ( A \/ A ) -> A )
+OUT Result: 1 problems 1 proven 0 not proven
+OUT 
+#
+# OK (same as above)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A )
+FIN Proof found
+OUT Proven: ( ( p -> ~ p ) -> ~ p )
+OUT Proof:
+OUT      substitution using axiom or theorem ( ( A \/ A ) -> A )
+OUT Result: 1 problems 1 proven 0 not proven
+OUT 
+#
+# Proof found but program says no
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A )
+FIN Proof not found
+OUT Proven: ( ( p -> ~ p ) -> ~ p )
+OUT Proof:
+OUT      substitution using axiom or theorem ( ( A \/ A ) -> A )
+OUT Result: 1 problems 1 proven 0 not proven
+OUT 
+ERR Error: proof found but program didn't think so
+ERR 
+#
+# Proof not found but program says yes
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad proof step (no by)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p )
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad proof step (no theorem)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad proof step (nonsensical type)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_GRONK: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A )
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_GRONK: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad proof step (nonsensical type)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by frobnication theorem ( ( A \/ A ) -> A )
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by frobnication theorem ( ( A \/ A ) -> A )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad substitution proof step (should be no remaining problem)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A ) remaining-problem
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A ) remaining-problem'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad substitution proof step (should be no remaining problem)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A ) remaining-problem p
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A ) remaining-problem p'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad substitution proof step (syntax error in formula to prove)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p ->~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A )
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_SUB: successfully proved ( ( p ->~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad substitution proof step (syntax error in theorem)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/A) -> A )
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/A) -> A )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad substitution proof step (no such theorem)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ B ) -> A )
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ B ) -> A )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad substitution proof step (impossible substitution)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ~ A
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ~ A
+FIN Proof found
+OUT Not proven: ( ( p -> ~ p ) -> ~ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ~ A'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# OK (1-step substitution proof, false theorem as premise)
+#
+IN
+FIN Trying ( ( p -> ~ p ) -> ~ p )
+FIN Starting theorem list:
+FIN ( A \/ B )
+FIN End theorem list
+FIN PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( A \/ B )
+FIN Proof found
+OUT Proven: ( ( p -> ~ p ) -> ~ p )
+OUT Proof:
+OUT      substitution using axiom or theorem ( A \/ B )
+OUT Result: 1 problems 1 proven 0 not proven
+OUT 
+#
+# Bad proof (OK but unsupported detachment)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ B ) -> A )
+FIN End theorem list
+FIN PROOF_DET: successfully proved ( p -> p ) by detachment theorem ( ( A \/ B ) -> A ) remaining-problem ( ( p -> p ) \/ b )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad proof (OK but unsupported detachment)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ B ) -> A )
+FIN End theorem list
+FIN PROOF_DET: successfully proved ( p -> p ) by detachment theorem ( ( A \/ B ) -> A ) remaining-problem ( ( p -> p ) \/ ( p \/ q ) )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad detachment proof step (no remaining problem after detachment)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ B ) -> A )
+FIN End theorem list
+FIN PROOF_DET: successfully proved ( p -> p ) by detachment theorem ( ( A \/ B ) -> A )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_DET: successfully proved ( p -> p ) by detachment theorem ( ( A \/ B ) -> A )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad detachment proof step (impossible major premise)
+#
+IN
+FIN Trying p
+FIN Starting theorem list:
+FIN ( A \/ A )
+FIN End theorem list
+FIN PROOF_DET: successfully proved p by detachment theorem ( A \/ A ) remaining-problem p
+FIN Proof found
+OUT Not proven: p
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_DET: successfully proved p by detachment theorem ( A \/ A ) remaining-problem p'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad detachment proof step (impossible substitution again)
+#
+IN
+FIN Trying p
+FIN Starting theorem list:
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_DET: successfully proved p by detachment theorem ( A -> ( A \/ B ) ) remaining-problem p
+FIN Proof found
+OUT Not proven: p
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_DET: successfully proved p by detachment theorem ( A -> ( A \/ B ) ) remaining-problem p'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# OK (2-step proof, false theorems as premise)
+#
+IN
+FIN Trying p
+FIN Starting theorem list:
+FIN ( ( A \/ B ) -> A )
+FIN ( A \/ ( B \/ C ) )
+FIN End theorem list
+FIN PROOF_DET: successfully proved p by detachment theorem ( ( A \/ B ) -> A ) remaining-problem ( p \/ ( p \/ q ) )
+FIN PROOF_SUB: successfully proved ( p \/ ( p \/ q ) ) by substitution theorem ( A \/ ( B \/ C ) )
+FIN Proof found
+OUT Proven: p
+OUT Proof:
+OUT      detachment using axiom or theorem ( ( A \/ B ) -> A )
+OUT      substitution using axiom or theorem ( A \/ ( B \/ C ) )
+OUT Result: 1 problems 1 proven 0 not proven
+OUT 
+#
+# Bad backward chaining proof (no remaining problem)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( A -> A )
+FIN End theorem list
+FIN PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( A -> A )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( A -> A )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad backward chaining proof (proved not an implication)
+#
+IN
+FIN Trying ( ~ p \/ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_BACK: successfully proved ( ~ p \/ p ) by backward-chain theorem ( ( A \/ A ) -> A ) remaining-problem ( p -> ( p \/ p ) )
+FIN PROOF_SUB: successfully proved ( p -> ( p \/ p ) ) by substitution theorem ( A -> ( A \/ B ) )
+FIN Proof found
+OUT Not proven: ( ~ p \/ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_BACK: successfully proved ( ~ p \/ p ) by backward-chain theorem ( ( A \/ A ) -> A ) remaining-problem ( p -> ( p \/ p ) )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad backward chaining proof (remaining problem not an implication)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( ( A \/ A ) -> A ) remaining-problem ( ~ p \/ ( p \/ p ) )
+FIN PROOF_SUB: successfully proved ( ~ p \/ ( p \/ p ) ) by substitution theorem ( A -> ( A \/ B ) )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( ( A \/ A ) -> A ) remaining-problem ( ~ p \/ ( p \/ p ) )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad backward chaining proof (nonmatching leg)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> ( A \/ B ) )
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( ( A \/ A ) -> ( A \/ B ) ) remaining-problem ( p -> ( p \/ p ) )
+FIN PROOF_SUB: successfully proved ( p -> ( p \/ p ) ) by substitution theorem ( A -> ( A \/ B ) )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( ( A \/ A ) -> ( A \/ B ) ) remaining-problem ( p -> ( p \/ p ) )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad backward chaining proof (nonmatching leg)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( ( A \/ A ) -> A ) remaining-problem ( p -> ( p \/ q ) )
+FIN PROOF_SUB: successfully proved ( p -> ( p \/ q ) ) by substitution theorem ( A -> ( A \/ B ) )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( ( A \/ A ) -> A ) remaining-problem ( p -> ( p \/ q ) )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad backward chaining proof (nonmatching leg)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN ( B -> ( A \/ A ) )
+FIN End theorem list
+FIN PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( ( A \/ A ) -> A ) remaining-problem ( q -> ( p \/ p ) )
+FIN PROOF_SUB: successfully proved ( q -> ( p \/ p ) ) by substitution theorem ( B -> ( A \/ A ) )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( ( A \/ A ) -> A ) remaining-problem ( q -> ( p \/ p ) )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad proof (OK but unsupported backward chaining)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN End theorem list
+FIN PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( ( A \/ A ) -> A ) remaining-problem ( p -> ( p \/ p ) )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# OK backward chaining proof
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_BACK: successfully proved ( p -> p ) by backward-chain theorem ( ( A \/ A ) -> A ) remaining-problem ( p -> ( p \/ p ) )
+FIN PROOF_SUB: successfully proved ( p -> ( p \/ p ) ) by substitution theorem ( A -> ( A \/ B ) )
+FIN Proof found
+OUT Proven: ( p -> p )
+OUT Proof:
+OUT      backward-chain using axiom or theorem ( ( A \/ A ) -> A )
+OUT      substitution using axiom or theorem ( A -> ( A \/ B ) )
+OUT Result: 1 problems 1 proven 0 not proven
+OUT 
+#
+# Bad forward chaining proof (no remaining problem)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( A -> A )
+FIN End theorem list
+FIN PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( A -> A )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( A -> A )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad forward chaining proof (proved not an implication)
+#
+IN
+FIN Trying ( ~ p \/ p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_FWD: successfully proved ( ~ p \/ p ) by forward-chain theorem ( A -> ( A \/ B ) ) remaining-problem ( ( p \/ p ) -> p )
+FIN PROOF_SUB: successfully proved ( ( p \/ p ) -> p ) by substitution theorem ( ( A \/ A ) -> A )
+FIN Proof found
+OUT Not proven: ( ~ p \/ p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_FWD: successfully proved ( ~ p \/ p ) by forward-chain theorem ( A -> ( A \/ B ) ) remaining-problem ( ( p \/ p ) -> p )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad forward chaining proof (remaining problem not an implication)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( A -> ( A \/ B ) ) remaining-problem ( ~ ( p \/ p ) \/ p )
+FIN PROOF_SUB: successfully proved ( ~ ( p \/ p ) \/ p ) by substitution theorem ( ( A \/ A ) -> A )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( A -> ( A \/ B ) ) remaining-problem ( ~ ( p \/ p ) \/ p )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad forward chaining proof (nonmatching leg)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN ( ( A \/ A ) -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( ( A \/ A ) -> ( A \/ B ) ) remaining-problem ( ( p \/ p ) -> p )
+FIN PROOF_SUB: successfully proved ( ( p \/ p ) -> p ) by substitution theorem ( ( A \/ A ) -> A )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( ( A \/ A ) -> ( A \/ B ) ) remaining-problem ( ( p \/ p ) -> p )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad forward chaining proof (nonmatching leg)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ B ) -> A )
+FIN ( A -> ( A \/ A ) )
+FIN End theorem list
+FIN PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( A -> ( A \/ A ) ) remaining-problem ( ( p \/ q ) -> p )
+FIN PROOF_SUB: successfully proved ( ( p \/ q ) -> p ) by substitution theorem ( ( A \/ B ) -> A )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( A -> ( A \/ A ) ) remaining-problem ( ( p \/ q ) -> p )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad forward chaining proof (nonmatching leg)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> B )
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( A -> ( A \/ B ) ) remaining-problem ( ( p \/ p ) -> q )
+FIN PROOF_SUB: successfully proved ( ( p \/ p ) -> q ) by substitution theorem ( ( A \/ A ) -> B )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error in proof step 'PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( A -> ( A \/ B ) ) remaining-problem ( ( p \/ p ) -> q )'
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# Bad proof (OK but unsupported forward chaining)
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( A -> ( A \/ B ) ) remaining-problem ( ( p \/ p ) -> p )
+FIN Proof found
+OUT Not proven: ( p -> p )
+OUT Result: 1 problems 0 proven 1 not proven
+OUT 
+ERR Error: proof not found but program didn't think so
+ERR 
+#
+# OK forward chaining proof
+#
+IN
+FIN Trying ( p -> p )
+FIN Starting theorem list:
+FIN ( ( A \/ A ) -> A )
+FIN ( A -> ( A \/ B ) )
+FIN End theorem list
+FIN PROOF_FWD: successfully proved ( p -> p ) by forward-chain theorem ( A -> ( A \/ B ) ) remaining-problem ( ( p \/ p ) -> p )
+FIN PROOF_SUB: successfully proved ( ( p \/ p ) -> p ) by substitution theorem ( ( A \/ A ) -> A )
+FIN Proof found
+OUT Proven: ( p -> p )
+OUT Proof:
+OUT      forward-chain using axiom or theorem ( A -> ( A \/ B ) )
+OUT      substitution using axiom or theorem ( ( A \/ A ) -> A )
+OUT Result: 1 problems 1 proven 0 not proven
+OUT 

@@ -1,0 +1,22 @@
+#
+# Test program for the interpreter; test tracing
+#
+
+! Ex
+    READ_PROBLEM
+    PUT_MAIN_INTO_1
+    SUBR 1
+    B    - - - A
+A:  WRITE_PROOF
+    STOP
+!
+
+! SUBR
+    FL   L 1
+    FL   L 2
+    NAH  1
+    NAH  1
+A:  NAH  2
+   -CH   1 2 - A
+    BHN
+!

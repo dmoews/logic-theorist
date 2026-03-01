@@ -1,0 +1,20 @@
+#
+# Test program for the interpreter; test NAW, CWG, E, SEN
+#
+
+! Ex
+A:  NAW
+    CWG  - - - B
+    B    - - - A
+B:  FEF  T 1 - E
+C:  SEN  1 P
+    FEN  T 1 - C
+    FEF  P 1 - E
+   -FEN  P 1 - E
+    E    1 P
+    FEF  P 1 - E
+D:  PROOF_SUB 1 1
+    FEN  P 1 - D
+    WRITE_PROOF
+E:  STOP
+!

@@ -1,0 +1,6 @@
+Trying ( ( p -> ~ p ) -> ~ p )
+Starting theorem list:
+( ( A \/ A ) -> A )
+End theorem list
+PROOF_SUB: successfully proved ( ( p -> ~ p ) -> ~ p ) by substitution theorem ( ( A \/ A ) -> A )
+Proof found

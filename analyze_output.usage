@@ -1,0 +1,11 @@
+usage: analyze_output.py [-h] [--source SOURCE] [--debug]
+
+options:
+  -h, --help       show this help message and exit
+  --source SOURCE  input file to analyze (default: stdin)
+  --debug          print debugging info
+
+Analyze the output printed by logic.py to try to extract the proof found, if
+any, and summarize the results. To do this, analyze_output.py needs to know
+the axioms and theorems input to logic.py and the expression it was trying to
+prove. These can be printed by using the --info option with logic.py.

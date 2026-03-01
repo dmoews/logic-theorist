@@ -1,0 +1,596 @@
+#
+# Source code for the Logic Theorist program
+#
+# Extracted from the report:
+#
+# THE LOGIC THEORY MACHINE: A COMPLEX INFORMATION PROCESSING SYSTEM
+# Allen Newell, Herbert A. Simon
+# P-868
+# RAND Corporation
+# July 12, 1956
+# Revised
+#
+# I reformatted the code by adding dashes to fill blank
+# columns and putting colons after the labels.  I then
+# made obvious repairs, fixing obvious typos, correcting
+# "-TSb" to "TF", and changing the parenthesized descriptions
+# in Ex to new opcodes.  Also, some additional fixes were made,
+# as described below, and new opcodes were introduced in order
+# to print the proof steps found by the program.
+#
+
+#
+# Executive (top) routine (p. 50)
+#
+# The first two and last five steps
+# were not assigned opcodes in the paper, but were described
+# by words in parentheses.
+#
+# There was an obvious problem here, since -FEN P 2
+# was called before 2 was loaded.  To fix this,
+# the instruction "PE 1 2" was inserted before
+# "-FEN P 2".
+#
+# A test was added before "-MSb 1 - - G" to see
+# if the expression to prove was blank.
+#
+! Ex
+    READ_PROBLEM
+    PUT_MAIN_INTO_1
+    TB   1 - - H
+   -MSb  1 - - G
+A: -MDt  1 - - G
+   -MCh  1 - - G
+    SEN  1 Q
+    CWG  - - - H
+B:  FEF  P 1 - H
+    NK   1
+    PE   1 2
+C: -FEN  P 2 - D
+    NK   2
+    CKG  2 1 - C
+    PE   2 1
+    PK   2 1
+    B    - - - C
+
+D:  E    1 P
+    FEF  Q 3 - F
+E:  CX   1 3 - B
+    FEN  Q 3 - E
+F:  B    - - - A
+
+G:  WRITE_PROOF
+    STORE_1_AS_THEOREM
+    STOP
+
+H:  WRITE_NO_PROOF
+    STOP
+!
+
+# Chaining method (p. 51)
+# If can't prove X(x) by chaining, -> b;
+# Store new problems in P.
+
+#
+# This routine was rewritten and
+# reorganized somewhat in order to
+# facilitate printing the output
+# proof, avoid problems coming from stale
+# data not matching the expressions
+# in storage being present in the
+# working memories and avoid possible problems
+# coming from free variables being introduced
+# into the problem being solved.
+#
+! MCh
+   -TC-> L - - D
+    VV   L
+    FL   L 1
+    FR   L 2
+    FEF  T 3 - D
+A: -TC-> 3 - - C
+    VV   3
+    SX   3 4
+    FL   4 5
+   -CSm  1 5 - B
+   -LMc  5 1 - E
+B:  FR   4 6
+   -CSm  2 6 - C
+   -LMc  6 2 - F
+C:  FEN  T 3 - A
+D:  BHB
+
+E:  FR   4 6
+   -LMc  6 2 - G
+    AM   7
+    PC-> 7
+    S    7
+    SEN  7 P
+    SXR  2 7
+    FR   4 6
+    SXL  6 7
+    PROOF_FWD L 3 7
+    MSb  7 - - C
+    BHN
+
+
+F:  AM   7
+    PC-> 7
+    S    7
+    SEN  7 P
+    SXL  1 7
+    FL   4 5
+    SXR  5 7
+    PROOF_BACK L 3 7
+    MSb  7 - - C
+    BHN
+G:  PROOF_SUB L 3
+    BHN
+!
+
+# Detachment method (p. 52)
+# If can't prove X(x) by detachment, -> b.
+# Store new problems in P.
+
+#
+# There is a problem here when copying the new
+# subproblem from working memory 5 to
+# working memory 6: although SXM copies
+# the address of a new storage location into
+# memory 6, it does not load the main element of
+# this location into the memory.  This causes
+# problems when calling MSb.  To fix this, the
+# instruction "FM 6 6" was put in place of
+# the instruction "S 6".
+#
+! MDt
+    FEF  T 1 - C
+A: -TC-> 1 - - B
+    VV   1
+    FR   1 2
+    VV   L
+    CSm  L 2 - D
+    VCt  L
+    CSm  L 2 - D
+B:  FEN  T 1 - A
+C:  BHB
+
+D:  SX   1 3
+    FR   3 4
+    LMc  4 L - B
+    FL   3 5
+    SXM  5 6
+    FM   6 6
+    SEN  6 P
+    PROOF_DET L 1 6
+    MSb  6 - - B
+    BHN
+!
+
+# Substitution method (p. 52)
+# If can't prove X(x) by substitution, -> b.
+
+# The instructions in the report say "LMc 2 L",
+# but the program logic means that "- B" should
+# be added.  Also, the label "D" was missing.
+
+#
+# There was a problem here, because although
+# SX makes a copy of the expression pointed
+# to by working memory 1 in working memory
+# 2, it does not load the main element of
+# this copy into working memory 2.
+# This causes LMc to fail.
+# To fix this, the instruction "FM 2 2"
+# was inserted after "SX 1 2".
+#
+
+! MSb
+    NAW
+    VV   L
+    FEF  T 1 - C
+A:  VV   1
+    CSm  L 1 - D
+B:  FEN  T 1 - A
+C:  BHB
+
+D:  SX   1 2
+    FM   2 2
+    LMc  2 L - B
+    PROOF_SUB L 1
+    BHN
+
+# Matching routine (p. 53)
+# Match X(x) to X(y); if can't, -> b
+
+#
+# "NAGG L C" was added before the second "BHN",
+# in order to not change the value of C.
+#
+
+! LMc
+    CGG    C L - A
+    CGG    L C - C
+    TV     L - - E
+    TV     C - - D
+   -CC     L C - F
+    FL     L 1
+    FL     C 2
+    LMc    1 2 - H
+    FR     L 3
+    FR     C 4
+    LMc    3 4 - H
+    BHN
+
+A: -TV     L - - H
+   -TF     L - - H
+B:  NSGG   L C
+    FM     L 5
+    LSb    C L 5
+    NAGG   L C
+    BHN
+
+C: -TV     C - - H
+D: -TF     C - - H
+    NSGG   C L
+    FM     C 5
+    LSb    L C 5
+    BHN
+
+E:  TF     L - - B
+   -TV     C - - H
+   -CN     L C - D
+    BHN
+
+F: -LRp->v L - - G
+    LRpv-> L - - H
+G:  LMc    L C - H
+    BHN
+
+H:  BHB
+!
+
+# Substitution routine (p. 54)
+# Substitute X(x) for E(y) (=V) in X(z) (=M).
+
+#
+# There was a problem here since it may be that LSb
+# is called to substitute a variable with an
+# expression containing that variable, possibly
+# causing it to try to grow an infinite expression.
+# To prevent this, a freeness check, "-TF 2 - - E",
+# was added after "-CN 2 C", and all subproblem
+# variables were marked non-free upon copying
+# by SXM, SXL and SXR.
+#
+! LSb
+    FEF  L 1 - F
+A:  CPS  1 1 - B
+    CN   1 C - G
+B:  FEN  L 1 - A
+C:  FEF  R 2 - F
+D: -CN   2 C - E
+   -TF   2 - - E
+    PE   L 3
+    NAGG 2 3
+    SXE  3 2
+E:  FEN  R 2 - D
+F:  BHN
+
+G:  AN   4
+    LSb  4 C R
+    B    - - - C
+!
+
+# Replacement of -> with v. (p. 54)
+# If C(x) = ->, replace with v; if not -> b.
+! LRp->v
+    TC-> L - - A
+    BHB
+
+A:  PCv  L
+    S    L
+    FL   L 1
+    NAG  1
+    S    1
+    BHN
+!
+
+# Replacement of v with ->. (p. 55)
+# If C(x) = v and G(EL(x)) > 0, replace v with ->; if not -> b.
+# (p. 55)
+
+# This routine contains the instruction "TCv", which has never
+# been defined, but it's obvious that it tests to see if the
+# connective is "v" and branches if so.
+
+! LRpv->
+   -TCv  L - - A
+    FL   L 1
+    TGG  1 - - C
+   -TV   1 - - A
+    TF   1 - - B
+A:  BHB
+
+B:  PE   1 2
+    NAG  2
+    FM   2 3
+    LSb  2 1 3
+    FL   L 1
+C:  PC-> L
+    S    L
+    NSG  1
+    S    1
+    BHN
+!
+
+# View variables as units. (p. 55)
+! VV
+    FEF L 1
+A:  PUB 1
+   -TV  1 - - B
+    PU  1
+B:  S   1
+    FEN L 1 - A
+    BHN
+!
+
+# View as contracted (p. 56)
+# Make units of binary expressions and isolated variables.
+! VCt
+    TV  L - - C
+    FL  L 1
+    FR  L 2
+    TV  1 - - B
+    VCt 1
+    TV  2 - - E
+A:  VCt 2
+    PUB L
+    S   L
+    BHN
+
+B: -TV  2 - - D
+    PUB 1
+    S   1
+    PUB 2
+    S   2
+    TN  L - - C
+    AN  L
+C:  PU  L
+    S   L
+    BHN
+
+D:  PU  1
+    S   1
+    B   - - - A
+
+E:  PU  2
+    S   2
+    BHN
+!
+
+# Compare expressions (p. 57)
+# Compare X(x) with X(y); if they match, -> b
+! CX
+    CGG L C - B
+    CGG C L - B
+    TV  L - - A
+    TV  C - - B
+   -CC  L C - B
+    FL  L 1
+    FL  C 2
+   -CX  1 2 - B
+    FR  L 3
+    FR  C 4
+   -CX  3 4 - B
+    BHB
+
+A: -TV  C - - B
+   -CN  L C - B
+    BHB
+
+B:  BHN
+!
+
+# Similar expressions test (p. 57)
+# If DL(x) = DL(y) and DR(x) = DR(y), -> b
+! CSm
+    FL   L 1
+    FR   L 2
+    D    1
+    D    2
+    FL   C 3
+    FR   C 4
+    D    3
+    D    4
+   -CD   1 3 - A
+   -CD   2 4 - A
+    BHB
+
+A:  BHN
+!
+
+# Compare descriptions (p. 58)
+# If K(x) = K(y), J(x) = J(y), and H(x) = H(y) -> b.
+! CD
+   -CK  L C - A
+   -CJ  L C - A
+   -CH  L C - A
+    BHB
+
+A:  BHN
+!
+
+# Describe (p. 58)
+#
+# There was originally a "x" after "BHN", except in
+# the IRE Transactions version, and also
+# nonsensical "x"s after NH, NJ, and NK.
+#
+! D
+    NK  L
+    NJ  L
+    NH  L
+    BHN
+!
+
+# Count levels (p. 58)
+# NK x
+! NK
+    TU  L - - A
+    TB  L - - B
+    FL  L 1
+    NK  1
+    FR  L 2
+    NK  2
+    CKG 2 1 - C
+    PK  1 L
+A:  NAK L
+B:  BHN
+
+C:  PK  2 L
+    B   - - - A
+!
+
+# Count distinct variables (P-868 report, p. 59)
+# NJ x
+
+! NJ
+    AA  1
+    FEF L 2 - E
+A: -CPS 2 L - D
+   -TU  2 - - D
+    FEF 1 3 - C
+B:  CN  2 3 - D
+    FEN 1 3 - B
+C:  SEN 2 1
+    NAJ L
+D:  FEN L 2 - A
+E:  BHN
+!
+
+# Count variable places (P-868 report, p. 23, p. 59)
+# NH x
+
+! NH
+    FEF L 1 - C
+A: -CPS 1 L - B
+   -TU  1 - - B
+    NAH L
+B:  FEN L 1 - A
+C:  BHN
+!
+
+# Store a copy of X(x) at (new) A(y) (E(x)=M)
+# (p. 60)
+# Note: label "B" is written as "A" in the IRE
+# Transactions version of the report.
+
+! SX
+    AA   C
+    FEF  L 1 - B
+A:  PE   1 2
+    PM   C 2
+    S    2
+    FEN  L 1 - A
+B:  BHN
+!
+
+# Store X(x) at (new) A(y) as main expression
+# (p. 60)
+
+# Since this routine is used only to copy
+# new subproblems into the subproblem list,
+# "PFB 2" was inserted to make the variables
+# of the copied expression non-free, in order
+# to prevent looping in LSb.  See the comments
+# there.
+
+! SXM
+    AA   C
+    FEF  L 1 - C
+A: -CPS  1 L - B
+    PE   1 2
+    PFB  2
+    PM   C 2
+    HSPP L 2
+    S    2
+B:  FEN  L 1 - A
+C:  BHN
+!
+
+# Store X(x) in A(y) in place of E(y) (E(y)=V)
+# (take E(x) from w.m.)
+# (p. 60)
+
+! SXE
+    FEF  L 1 - D
+A:  CP   L 1 - E
+   -CPS  1 L - C
+    PE   1 2
+B:  PM   C 2
+    HSPP L 2
+    HAPP C 2
+    S    2
+C:  FEN  L 1 - A
+D:  BHN
+
+E:  PE   L 2
+    B    - - - B
+!
+
+# Store X(x) in A(y) as XL(y) (p. 61)
+# SXL x y
+
+# Since this routine is used only to copy
+# new subproblems into the subproblem list,
+# "PFB 2" was inserted to make the variables
+# of the copied expression non-free, in order
+# to prevent looping in LSb.  See the comments
+# there.
+
+! SXL
+    FEF  L 1 - C
+A: -CPS  1 L - B
+    PE   1 2
+    PFB  2
+    PM   C 2
+    HSPP L 2
+    HAPL 2
+    HAPP C 2
+    S    2
+B:  FEN  L 1 - A
+C:  BHN
+!
+
+# Store X(x) in A(y) as XR(y) (p. 61)
+# SXR x y
+
+# These routines contain the opcode "PM",
+# which was never defined but probably means
+# the same as "PA".
+
+# In the IRE Transactions version of the
+# report, the labels are missing and also
+# the "A" at the end of "FEN L 1 - A".
+
+# Since this routine is used only to copy
+# new subproblems into the subproblem list,
+# "PFB 2" was inserted to make the variables
+# of the copied expression non-free, in order
+# to prevent looping in LSb.  See the comments
+# there.
+
+! SXR
+    FEF  L 1 - C
+A: -CPS  1 L - B
+    PE   1 2
+    PFB  2
+    PM   C 2
+    HSPP L 2
+    HAPR 2
+    HAPP C 2
+    S    2
+B:  FEN  L 1 - A
+C:  BHN
+!

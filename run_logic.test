@@ -1,0 +1,3447 @@
+#
+# Options
+#
+IN --help
+OUT $USAGE
+IN -h
+OUT $USAGE
+IN --Z
+ERR usage: run_logic.py [-h] [--interp INTERP] [--source SOURCE] [--trace]
+ERR run_logic.py: error: unrecognized arguments: --Z
+ERR 
+RTC 2
+#
+# Test without --trace or --source
+#
+IN --interp say-hi.py
+OUT #
+OUT # Theorems from _Principia_Mathematica_, *2
+OUT #
+OUT # *2.01
+OUT Hi
+OUT To prove: ( ( p -> ~ p ) -> ~ p )
+OUT 
+OUT 
+OUT # *2.02
+OUT Hi
+OUT To prove: ( q -> ( p -> q ) )
+OUT 
+OUT 
+OUT # *2.03
+OUT Hi
+OUT To prove: ( ( p -> ~ q ) -> ( q -> ~ p ) )
+OUT 
+OUT 
+OUT # *2.04
+OUT Hi
+OUT To prove: ( ( p -> ( q -> r ) ) -> ( q -> ( p -> r ) ) )
+OUT 
+OUT 
+OUT # *2.05
+OUT Hi
+OUT To prove: ( ( q -> r ) -> ( ( p -> q ) -> ( p -> r ) ) )
+OUT 
+OUT 
+OUT # *2.06
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ( q -> r ) -> ( p -> r ) ) )
+OUT 
+OUT 
+OUT # *2.07
+OUT Hi
+OUT To prove: ( p -> ( p \/ p ) )
+OUT 
+OUT 
+OUT # *2.08
+OUT Hi
+OUT To prove: ( p -> p )
+OUT 
+OUT 
+OUT # *2.1
+OUT Hi
+OUT To prove: ( ~ p \/ p )
+OUT 
+OUT 
+OUT # *2.11
+OUT Hi
+OUT To prove: ( p \/ ~ p )
+OUT 
+OUT 
+OUT # *2.12
+OUT Hi
+OUT To prove: ( p -> ~ ~ p )
+OUT 
+OUT 
+OUT # *2.13
+OUT Hi
+OUT To prove: ( p \/ ~ ~ ~ p )
+OUT 
+OUT 
+OUT # *2.14
+OUT Hi
+OUT To prove: ( ~ ~ p -> p )
+OUT 
+OUT 
+OUT # *2.15
+OUT Hi
+OUT To prove: ( ( ~ p -> q ) -> ( ~ q -> p ) )
+OUT 
+OUT 
+OUT # *2.16
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ~ q -> ~ p ) )
+OUT 
+OUT 
+OUT # *2.17
+OUT Hi
+OUT To prove: ( ( ~ q -> ~ p ) -> ( p -> q ) )
+OUT 
+OUT 
+OUT # *2.18
+OUT Hi
+OUT To prove: ( ( ~ p -> p ) -> p )
+OUT 
+OUT 
+OUT # *2.2
+OUT Hi
+OUT To prove: ( p -> ( p \/ q ) )
+OUT 
+OUT 
+OUT # *2.21
+OUT Hi
+OUT To prove: ( ~ p -> ( p -> q ) )
+OUT 
+OUT 
+OUT # *2.24
+OUT Hi
+OUT To prove: ( p -> ( ~ p -> q ) )
+OUT 
+OUT 
+OUT # *2.25
+OUT Hi
+OUT To prove: ( p \/ ( ( p \/ q ) -> q ) )
+OUT 
+OUT 
+OUT # *2.26
+OUT Hi
+OUT To prove: ( ~ p \/ ( ( p -> q ) -> q ) )
+OUT 
+OUT 
+OUT # *2.27
+OUT Hi
+OUT To prove: ( p -> ( ( p -> q ) -> q ) )
+OUT 
+OUT 
+OUT # *2.3
+OUT Hi
+OUT To prove: ( ( p \/ ( q \/ r ) ) -> ( p \/ ( r \/ q ) ) )
+OUT 
+OUT 
+OUT # *2.31
+OUT Hi
+OUT To prove: ( ( p \/ ( q \/ r ) ) -> ( ( p \/ q ) \/ r ) )
+OUT 
+OUT 
+OUT # *2.32
+OUT Hi
+OUT To prove: ( ( ( p \/ q ) \/ r ) -> ( p \/ ( q \/ r ) ) )
+OUT 
+OUT 
+OUT # *2.33 is a definition, and not a theorem.
+OUT # *2.36
+OUT Hi
+OUT To prove: ( ( q -> r ) -> ( ( p \/ q ) -> ( r \/ p ) ) )
+OUT 
+OUT 
+OUT # *2.37
+OUT Hi
+OUT To prove: ( ( q -> r ) -> ( ( q \/ p ) -> ( p \/ r ) ) )
+OUT 
+OUT 
+OUT # *2.38
+OUT Hi
+OUT To prove: ( ( q -> r ) -> ( ( q \/ p ) -> ( r \/ p ) ) )
+OUT 
+OUT 
+OUT # *2.4
+OUT Hi
+OUT To prove: ( ( p \/ ( p \/ q ) ) -> ( p \/ q ) )
+OUT 
+OUT 
+OUT # *2.41
+OUT Hi
+OUT To prove: ( ( q \/ ( p \/ q ) ) -> ( p \/ q ) )
+OUT 
+OUT 
+OUT # *2.42
+OUT Hi
+OUT To prove: ( ( ~ p \/ ( p -> q ) ) -> ( p -> q ) )
+OUT 
+OUT 
+OUT # *2.43
+OUT Hi
+OUT To prove: ( ( p -> ( p -> q ) ) -> ( p -> q ) )
+OUT 
+OUT 
+OUT # *2.45
+OUT Hi
+OUT To prove: ( ~ ( p \/ q ) -> ~ p )
+OUT 
+OUT 
+OUT # *2.46
+OUT Hi
+OUT To prove: ( ~ ( p \/ q ) -> ~ q )
+OUT 
+OUT 
+OUT # *2.47
+OUT Hi
+OUT To prove: ( ~ ( p \/ q ) -> ( ~ p \/ q ) )
+OUT 
+OUT 
+OUT # *2.48
+OUT Hi
+OUT To prove: ( ~ ( p \/ q ) -> ( p \/ ~ q ) )
+OUT 
+OUT 
+OUT # *2.49
+OUT Hi
+OUT To prove: ( ~ ( p \/ q ) -> ( ~ p \/ ~ q ) )
+OUT 
+OUT 
+OUT # *2.5
+OUT Hi
+OUT To prove: ( ~ ( p -> q ) -> ( ~ p -> q ) )
+OUT 
+OUT 
+OUT # *2.51
+OUT Hi
+OUT To prove: ( ~ ( p -> q ) -> ( p -> ~ q ) )
+OUT 
+OUT 
+OUT # *2.52
+OUT Hi
+OUT To prove: ( ~ ( p -> q ) -> ( ~ p -> ~ q ) )
+OUT 
+OUT 
+OUT # *2.521
+OUT Hi
+OUT To prove: ( ~ ( p -> q ) -> ( q -> p ) )
+OUT 
+OUT 
+OUT # *2.53
+OUT Hi
+OUT To prove: ( ( p \/ q ) -> ( ~ p -> q ) )
+OUT 
+OUT 
+OUT # *2.54
+OUT Hi
+OUT To prove: ( ( ~ p -> q ) -> ( p \/ q ) )
+OUT 
+OUT 
+OUT # *2.55
+OUT Hi
+OUT To prove: ( ~ p -> ( ( p \/ q ) -> q ) )
+OUT 
+OUT 
+OUT # *2.56
+OUT Hi
+OUT To prove: ( ~ q -> ( ( p \/ q ) -> p ) )
+OUT 
+OUT 
+OUT # *2.6
+OUT Hi
+OUT To prove: ( ( ~ p -> q ) -> ( ( p -> q ) -> q ) )
+OUT 
+OUT 
+OUT # *2.61
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ( ~ p -> q ) -> q ) )
+OUT 
+OUT 
+OUT # *2.62
+OUT Hi
+OUT To prove: ( ( p \/ q ) -> ( ( p -> q ) -> q ) )
+OUT 
+OUT 
+OUT # *2.621
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ( p \/ q ) -> q ) )
+OUT 
+OUT 
+OUT # *2.63
+OUT Hi
+OUT To prove: ( ( p \/ q ) -> ( ( ~ p \/ q ) -> q ) )
+OUT 
+OUT 
+OUT # *2.64
+OUT Hi
+OUT To prove: ( ( p \/ q ) -> ( ( p \/ ~ q ) -> p ) )
+OUT 
+OUT 
+OUT # *2.65
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ( p -> ~ q ) -> ~ p ) )
+OUT 
+OUT 
+OUT # *2.67
+OUT Hi
+OUT To prove: ( ( ( p \/ q ) -> q ) -> ( p -> q ) )
+OUT 
+OUT 
+OUT # *2.68
+OUT Hi
+OUT To prove: ( ( ( p -> q ) -> q ) -> ( p \/ q ) )
+OUT 
+OUT 
+OUT # *2.69
+OUT Hi
+OUT To prove: ( ( ( p -> q ) -> q ) -> ( ( q -> p ) -> p ) )
+OUT 
+OUT 
+OUT # *2.73
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ( ( p \/ q ) \/ r ) -> ( q \/ r ) ) )
+OUT 
+OUT 
+OUT # *2.74
+OUT Hi
+OUT To prove: ( ( q -> p ) -> ( ( ( p \/ q ) \/ r ) -> ( p \/ r ) ) )
+OUT 
+OUT 
+OUT # *2.75
+OUT Hi
+OUT To prove: ( ( p \/ q ) -> ( ( p \/ ( q -> r ) ) -> ( p \/ r ) ) )
+OUT 
+OUT 
+OUT # *2.76
+OUT Hi
+OUT To prove: ( ( p \/ ( q -> r ) ) -> ( ( p \/ q ) -> ( p \/ r ) ) )
+OUT 
+OUT 
+OUT # *2.77
+OUT Hi
+OUT To prove: ( ( p -> ( q -> r ) ) -> ( ( p -> q ) -> ( p -> r ) ) )
+OUT 
+OUT 
+OUT # *2.8
+OUT Hi
+OUT To prove: ( ( q \/ r ) -> ( ( ~ r \/ s ) -> ( q \/ s ) ) )
+OUT 
+OUT 
+OUT # *2.81
+OUT Hi
+OUT To prove: ( ( q -> ( r -> s ) ) -> ( ( p \/ q ) -> ( ( p \/ r ) -> ( p \/ s ) ) ) )
+OUT 
+OUT 
+OUT # *2.82
+OUT Hi
+OUT To prove: ( ( ( p \/ q ) \/ r ) -> ( ( ( p \/ ~ r ) \/ s ) -> ( ( p \/ q ) \/ s ) ) )
+OUT 
+OUT 
+OUT # *2.83
+OUT Hi
+OUT To prove: ( ( p -> ( q -> r ) ) -> ( ( p -> ( r -> s ) ) -> ( p -> ( q -> s ) ) ) )
+OUT 
+OUT 
+OUT # *2.85
+OUT Hi
+OUT To prove: ( ( ( p \/ q ) -> ( p \/ r ) ) -> ( p \/ ( q -> r ) ) )
+OUT 
+OUT 
+OUT # *2.86
+OUT Hi
+OUT To prove: ( ( ( p -> q ) -> ( p -> r ) ) -> ( p -> ( q -> r ) ) )
+OUT 
+OUT 
+OUT 
+#
+# Test with --trace and --source
+#
+IN --interp say-hi.py --trace --source source-file
+OUT #
+OUT # Theorems from _Principia_Mathematica_, *2
+OUT #
+OUT # *2.01
+OUT Hi
+OUT To prove: ( ( p -> ~ p ) -> ~ p )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT 
+OUT 
+OUT # *2.02
+OUT Hi
+OUT To prove: ( q -> ( p -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT 
+OUT 
+OUT # *2.03
+OUT Hi
+OUT To prove: ( ( p -> ~ q ) -> ( q -> ~ p ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT 
+OUT 
+OUT # *2.04
+OUT Hi
+OUT To prove: ( ( p -> ( q -> r ) ) -> ( q -> ( p -> r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT 
+OUT 
+OUT # *2.05
+OUT Hi
+OUT To prove: ( ( q -> r ) -> ( ( p -> q ) -> ( p -> r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT 
+OUT 
+OUT # *2.06
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ( q -> r ) -> ( p -> r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT 
+OUT 
+OUT # *2.07
+OUT Hi
+OUT To prove: ( p -> ( p \/ p ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT 
+OUT 
+OUT # *2.08
+OUT Hi
+OUT To prove: ( p -> p )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT 
+OUT 
+OUT # *2.1
+OUT Hi
+OUT To prove: ( ~ p \/ p )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT 
+OUT 
+OUT # *2.11
+OUT Hi
+OUT To prove: ( p \/ ~ p )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT 
+OUT 
+OUT # *2.12
+OUT Hi
+OUT To prove: ( p -> ~ ~ p )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT 
+OUT 
+OUT # *2.13
+OUT Hi
+OUT To prove: ( p \/ ~ ~ ~ p )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT 
+OUT 
+OUT # *2.14
+OUT Hi
+OUT To prove: ( ~ ~ p -> p )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT 
+OUT 
+OUT # *2.15
+OUT Hi
+OUT To prove: ( ( ~ p -> q ) -> ( ~ q -> p ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT 
+OUT 
+OUT # *2.16
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ~ q -> ~ p ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT 
+OUT 
+OUT # *2.17
+OUT Hi
+OUT To prove: ( ( ~ q -> ~ p ) -> ( p -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT 
+OUT 
+OUT # *2.18
+OUT Hi
+OUT To prove: ( ( ~ p -> p ) -> p )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT 
+OUT 
+OUT # *2.2
+OUT Hi
+OUT To prove: ( p -> ( p \/ q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT 
+OUT 
+OUT # *2.21
+OUT Hi
+OUT To prove: ( ~ p -> ( p -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT 
+OUT 
+OUT # *2.24
+OUT Hi
+OUT To prove: ( p -> ( ~ p -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT 
+OUT 
+OUT # *2.25
+OUT Hi
+OUT To prove: ( p \/ ( ( p \/ q ) -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT 
+OUT 
+OUT # *2.26
+OUT Hi
+OUT To prove: ( ~ p \/ ( ( p -> q ) -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT 
+OUT 
+OUT # *2.27
+OUT Hi
+OUT To prove: ( p -> ( ( p -> q ) -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT 
+OUT 
+OUT # *2.3
+OUT Hi
+OUT To prove: ( ( p \/ ( q \/ r ) ) -> ( p \/ ( r \/ q ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT 
+OUT 
+OUT # *2.31
+OUT Hi
+OUT To prove: ( ( p \/ ( q \/ r ) ) -> ( ( p \/ q ) \/ r ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT 
+OUT 
+OUT # *2.32
+OUT Hi
+OUT To prove: ( ( ( p \/ q ) \/ r ) -> ( p \/ ( q \/ r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT 
+OUT 
+OUT # *2.33 is a definition, and not a theorem.
+OUT # *2.36
+OUT Hi
+OUT To prove: ( ( q -> r ) -> ( ( p \/ q ) -> ( r \/ p ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT 
+OUT 
+OUT # *2.37
+OUT Hi
+OUT To prove: ( ( q -> r ) -> ( ( q \/ p ) -> ( p \/ r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT 
+OUT 
+OUT # *2.38
+OUT Hi
+OUT To prove: ( ( q -> r ) -> ( ( q \/ p ) -> ( r \/ p ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT 
+OUT 
+OUT # *2.4
+OUT Hi
+OUT To prove: ( ( p \/ ( p \/ q ) ) -> ( p \/ q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT 
+OUT 
+OUT # *2.41
+OUT Hi
+OUT To prove: ( ( q \/ ( p \/ q ) ) -> ( p \/ q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT 
+OUT 
+OUT # *2.42
+OUT Hi
+OUT To prove: ( ( ~ p \/ ( p -> q ) ) -> ( p -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT 
+OUT 
+OUT # *2.43
+OUT Hi
+OUT To prove: ( ( p -> ( p -> q ) ) -> ( p -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT 
+OUT 
+OUT # *2.45
+OUT Hi
+OUT To prove: ( ~ ( p \/ q ) -> ~ p )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT 
+OUT 
+OUT # *2.46
+OUT Hi
+OUT To prove: ( ~ ( p \/ q ) -> ~ q )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT 
+OUT 
+OUT # *2.47
+OUT Hi
+OUT To prove: ( ~ ( p \/ q ) -> ( ~ p \/ q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT 
+OUT 
+OUT # *2.48
+OUT Hi
+OUT To prove: ( ~ ( p \/ q ) -> ( p \/ ~ q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT 
+OUT 
+OUT # *2.49
+OUT Hi
+OUT To prove: ( ~ ( p \/ q ) -> ( ~ p \/ ~ q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT 
+OUT 
+OUT # *2.5
+OUT Hi
+OUT To prove: ( ~ ( p -> q ) -> ( ~ p -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT 
+OUT 
+OUT # *2.51
+OUT Hi
+OUT To prove: ( ~ ( p -> q ) -> ( p -> ~ q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT 
+OUT 
+OUT # *2.52
+OUT Hi
+OUT To prove: ( ~ ( p -> q ) -> ( ~ p -> ~ q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT 
+OUT 
+OUT # *2.521
+OUT Hi
+OUT To prove: ( ~ ( p -> q ) -> ( q -> p ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT 
+OUT 
+OUT # *2.53
+OUT Hi
+OUT To prove: ( ( p \/ q ) -> ( ~ p -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT 
+OUT 
+OUT # *2.54
+OUT Hi
+OUT To prove: ( ( ~ p -> q ) -> ( p \/ q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT 
+OUT 
+OUT # *2.55
+OUT Hi
+OUT To prove: ( ~ p -> ( ( p \/ q ) -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT 
+OUT 
+OUT # *2.56
+OUT Hi
+OUT To prove: ( ~ q -> ( ( p \/ q ) -> p ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT 
+OUT 
+OUT # *2.6
+OUT Hi
+OUT To prove: ( ( ~ p -> q ) -> ( ( p -> q ) -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT 
+OUT 
+OUT # *2.61
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ( ~ p -> q ) -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT 
+OUT 
+OUT # *2.62
+OUT Hi
+OUT To prove: ( ( p \/ q ) -> ( ( p -> q ) -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT 
+OUT 
+OUT # *2.621
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ( p \/ q ) -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT 
+OUT 
+OUT # *2.63
+OUT Hi
+OUT To prove: ( ( p \/ q ) -> ( ( ~ p \/ q ) -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT 
+OUT 
+OUT # *2.64
+OUT Hi
+OUT To prove: ( ( p \/ q ) -> ( ( p \/ ~ q ) -> p ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT 
+OUT 
+OUT # *2.65
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ( p -> ~ q ) -> ~ p ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT 
+OUT 
+OUT # *2.67
+OUT Hi
+OUT To prove: ( ( ( p \/ q ) -> q ) -> ( p -> q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT 
+OUT 
+OUT # *2.68
+OUT Hi
+OUT To prove: ( ( ( p -> q ) -> q ) -> ( p \/ q ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT 
+OUT 
+OUT # *2.69
+OUT Hi
+OUT To prove: ( ( ( p -> q ) -> q ) -> ( ( q -> p ) -> p ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT 
+OUT 
+OUT # *2.73
+OUT Hi
+OUT To prove: ( ( p -> q ) -> ( ( ( p \/ q ) \/ r ) -> ( q \/ r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT 
+OUT 
+OUT # *2.74
+OUT Hi
+OUT To prove: ( ( q -> p ) -> ( ( ( p \/ q ) \/ r ) -> ( p \/ r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT ( ( A -> B ) -> ( ( ( A \/ B ) \/ C ) -> ( B \/ C ) ) )
+OUT 
+OUT 
+OUT # *2.75
+OUT Hi
+OUT To prove: ( ( p \/ q ) -> ( ( p \/ ( q -> r ) ) -> ( p \/ r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT ( ( A -> B ) -> ( ( ( A \/ B ) \/ C ) -> ( B \/ C ) ) )
+OUT ( ( B -> A ) -> ( ( ( A \/ B ) \/ C ) -> ( A \/ C ) ) )
+OUT 
+OUT 
+OUT # *2.76
+OUT Hi
+OUT To prove: ( ( p \/ ( q -> r ) ) -> ( ( p \/ q ) -> ( p \/ r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT ( ( A -> B ) -> ( ( ( A \/ B ) \/ C ) -> ( B \/ C ) ) )
+OUT ( ( B -> A ) -> ( ( ( A \/ B ) \/ C ) -> ( A \/ C ) ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ( B -> C ) ) -> ( A \/ C ) ) )
+OUT 
+OUT 
+OUT # *2.77
+OUT Hi
+OUT To prove: ( ( p -> ( q -> r ) ) -> ( ( p -> q ) -> ( p -> r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT ( ( A -> B ) -> ( ( ( A \/ B ) \/ C ) -> ( B \/ C ) ) )
+OUT ( ( B -> A ) -> ( ( ( A \/ B ) \/ C ) -> ( A \/ C ) ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ( B -> C ) ) -> ( A \/ C ) ) )
+OUT ( ( A \/ ( B -> C ) ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT 
+OUT 
+OUT # *2.8
+OUT Hi
+OUT To prove: ( ( q \/ r ) -> ( ( ~ r \/ s ) -> ( q \/ s ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT ( ( A -> B ) -> ( ( ( A \/ B ) \/ C ) -> ( B \/ C ) ) )
+OUT ( ( B -> A ) -> ( ( ( A \/ B ) \/ C ) -> ( A \/ C ) ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ( B -> C ) ) -> ( A \/ C ) ) )
+OUT ( ( A \/ ( B -> C ) ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ( B -> C ) ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT 
+OUT 
+OUT # *2.81
+OUT Hi
+OUT To prove: ( ( q -> ( r -> s ) ) -> ( ( p \/ q ) -> ( ( p \/ r ) -> ( p \/ s ) ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT ( ( A -> B ) -> ( ( ( A \/ B ) \/ C ) -> ( B \/ C ) ) )
+OUT ( ( B -> A ) -> ( ( ( A \/ B ) \/ C ) -> ( A \/ C ) ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ( B -> C ) ) -> ( A \/ C ) ) )
+OUT ( ( A \/ ( B -> C ) ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ( B -> C ) ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( B \/ C ) -> ( ( ~ C \/ D ) -> ( B \/ D ) ) )
+OUT 
+OUT 
+OUT # *2.82
+OUT Hi
+OUT To prove: ( ( ( p \/ q ) \/ r ) -> ( ( ( p \/ ~ r ) \/ s ) -> ( ( p \/ q ) \/ s ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT ( ( A -> B ) -> ( ( ( A \/ B ) \/ C ) -> ( B \/ C ) ) )
+OUT ( ( B -> A ) -> ( ( ( A \/ B ) \/ C ) -> ( A \/ C ) ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ( B -> C ) ) -> ( A \/ C ) ) )
+OUT ( ( A \/ ( B -> C ) ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ( B -> C ) ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( B \/ C ) -> ( ( ~ C \/ D ) -> ( B \/ D ) ) )
+OUT ( ( B -> ( C -> D ) ) -> ( ( A \/ B ) -> ( ( A \/ C ) -> ( A \/ D ) ) ) )
+OUT 
+OUT 
+OUT # *2.83
+OUT Hi
+OUT To prove: ( ( p -> ( q -> r ) ) -> ( ( p -> ( r -> s ) ) -> ( p -> ( q -> s ) ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT ( ( A -> B ) -> ( ( ( A \/ B ) \/ C ) -> ( B \/ C ) ) )
+OUT ( ( B -> A ) -> ( ( ( A \/ B ) \/ C ) -> ( A \/ C ) ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ( B -> C ) ) -> ( A \/ C ) ) )
+OUT ( ( A \/ ( B -> C ) ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ( B -> C ) ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( B \/ C ) -> ( ( ~ C \/ D ) -> ( B \/ D ) ) )
+OUT ( ( B -> ( C -> D ) ) -> ( ( A \/ B ) -> ( ( A \/ C ) -> ( A \/ D ) ) ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( ( ( A \/ ~ C ) \/ D ) -> ( ( A \/ B ) \/ D ) ) )
+OUT 
+OUT 
+OUT # *2.85
+OUT Hi
+OUT To prove: ( ( ( p \/ q ) -> ( p \/ r ) ) -> ( p \/ ( q -> r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT ( ( A -> B ) -> ( ( ( A \/ B ) \/ C ) -> ( B \/ C ) ) )
+OUT ( ( B -> A ) -> ( ( ( A \/ B ) \/ C ) -> ( A \/ C ) ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ( B -> C ) ) -> ( A \/ C ) ) )
+OUT ( ( A \/ ( B -> C ) ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ( B -> C ) ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( B \/ C ) -> ( ( ~ C \/ D ) -> ( B \/ D ) ) )
+OUT ( ( B -> ( C -> D ) ) -> ( ( A \/ B ) -> ( ( A \/ C ) -> ( A \/ D ) ) ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( ( ( A \/ ~ C ) \/ D ) -> ( ( A \/ B ) \/ D ) ) )
+OUT ( ( A -> ( B -> C ) ) -> ( ( A -> ( C -> D ) ) -> ( A -> ( B -> D ) ) ) )
+OUT 
+OUT 
+OUT # *2.86
+OUT Hi
+OUT To prove: ( ( ( p -> q ) -> ( p -> r ) ) -> ( p -> ( q -> r ) ) )
+OUT Source: source-file
+OUT Tracing enabled
+OUT Theorems:
+OUT ( ( A \/ A ) -> A )
+OUT ( B -> ( A \/ B ) )
+OUT ( ( A \/ B ) -> ( B \/ A ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( B \/ ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ~ A ) -> ~ A )
+OUT ( B -> ( A -> B ) )
+OUT ( ( A -> ~ B ) -> ( B -> ~ A ) )
+OUT ( ( A -> ( B -> C ) ) -> ( B -> ( A -> C ) ) )
+OUT ( ( B -> C ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( A -> B ) -> ( ( B -> C ) -> ( A -> C ) ) )
+OUT ( A -> ( A \/ A ) )
+OUT ( A -> A )
+OUT ( ~ A \/ A )
+OUT ( A \/ ~ A )
+OUT ( A -> ~ ~ A )
+OUT ( A \/ ~ ~ ~ A )
+OUT ( ~ ~ A -> A )
+OUT ( ( ~ A -> B ) -> ( ~ B -> A ) )
+OUT ( ( A -> B ) -> ( ~ B -> ~ A ) )
+OUT ( ( ~ B -> ~ A ) -> ( A -> B ) )
+OUT ( ( ~ A -> A ) -> A )
+OUT ( A -> ( A \/ B ) )
+OUT ( ~ A -> ( A -> B ) )
+OUT ( A -> ( ~ A -> B ) )
+OUT ( A \/ ( ( A \/ B ) -> B ) )
+OUT ( ~ A \/ ( ( A -> B ) -> B ) )
+OUT ( A -> ( ( A -> B ) -> B ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( A \/ ( C \/ B ) ) )
+OUT ( ( A \/ ( B \/ C ) ) -> ( ( A \/ B ) \/ C ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( A \/ ( B \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( A \/ B ) -> ( C \/ A ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( A \/ C ) ) )
+OUT ( ( B -> C ) -> ( ( B \/ A ) -> ( C \/ A ) ) )
+OUT ( ( A \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( B \/ ( A \/ B ) ) -> ( A \/ B ) )
+OUT ( ( ~ A \/ ( A -> B ) ) -> ( A -> B ) )
+OUT ( ( A -> ( A -> B ) ) -> ( A -> B ) )
+OUT ( ~ ( A \/ B ) -> ~ A )
+OUT ( ~ ( A \/ B ) -> ~ B )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ B ) )
+OUT ( ~ ( A \/ B ) -> ( A \/ ~ B ) )
+OUT ( ~ ( A \/ B ) -> ( ~ A \/ ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> B ) )
+OUT ( ~ ( A -> B ) -> ( A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( ~ A -> ~ B ) )
+OUT ( ~ ( A -> B ) -> ( B -> A ) )
+OUT ( ( A \/ B ) -> ( ~ A -> B ) )
+OUT ( ( ~ A -> B ) -> ( A \/ B ) )
+OUT ( ~ A -> ( ( A \/ B ) -> B ) )
+OUT ( ~ B -> ( ( A \/ B ) -> A ) )
+OUT ( ( ~ A -> B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( ~ A -> B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A -> B ) -> B ) )
+OUT ( ( A -> B ) -> ( ( A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( ~ A \/ B ) -> B ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ~ B ) -> A ) )
+OUT ( ( A -> B ) -> ( ( A -> ~ B ) -> ~ A ) )
+OUT ( ( ( A \/ B ) -> B ) -> ( A -> B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( A \/ B ) )
+OUT ( ( ( A -> B ) -> B ) -> ( ( B -> A ) -> A ) )
+OUT ( ( A -> B ) -> ( ( ( A \/ B ) \/ C ) -> ( B \/ C ) ) )
+OUT ( ( B -> A ) -> ( ( ( A \/ B ) \/ C ) -> ( A \/ C ) ) )
+OUT ( ( A \/ B ) -> ( ( A \/ ( B -> C ) ) -> ( A \/ C ) ) )
+OUT ( ( A \/ ( B -> C ) ) -> ( ( A \/ B ) -> ( A \/ C ) ) )
+OUT ( ( A -> ( B -> C ) ) -> ( ( A -> B ) -> ( A -> C ) ) )
+OUT ( ( B \/ C ) -> ( ( ~ C \/ D ) -> ( B \/ D ) ) )
+OUT ( ( B -> ( C -> D ) ) -> ( ( A \/ B ) -> ( ( A \/ C ) -> ( A \/ D ) ) ) )
+OUT ( ( ( A \/ B ) \/ C ) -> ( ( ( A \/ ~ C ) \/ D ) -> ( ( A \/ B ) \/ D ) ) )
+OUT ( ( A -> ( B -> C ) ) -> ( ( A -> ( C -> D ) ) -> ( A -> ( B -> D ) ) ) )
+OUT ( ( ( A \/ B ) -> ( A \/ C ) ) -> ( A \/ ( B -> C ) ) )
+OUT 
+OUT 
+OUT 

@@ -1,0 +1,214 @@
+#
+# Options
+#
+IN -h
+OUT $USAGE
+IN --help
+OUT $USAGE
+IN --Z
+ERR usage: logic.py [-h] [--prove EXPRESSION] [--source SOURCE]
+ERR                 [--theorems THEOREMS] [--info] [--trace]
+ERR logic.py: error: unrecognized arguments: --Z
+ERR 
+RTC 2
+#
+# Bad source file
+#
+IN --source nonexistent-file
+ERR Can't open source file
+ERR 
+#
+# Bad theorems file, can't read expression to prove
+#
+IN --theorems nonexistent-file --source test-source.txt
+ERR Can't open theorem file
+ERR Could not read expression
+ERR 
+OUT expr> Proof found
+OUT Proof not found
+OUT PROOF_SUB: successfully proved ( ~ ~ gensym2 -> gensym3 ) by substitution theorem ( gensym4 \/ gensym5 )
+OUT PROOF_DET: successfully proved ( ~ ~ gensym2 -> gensym3 ) by detachment theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_FWD: successfully proved ( ~ ~ gensym2 -> gensym3 ) by forward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_BACK: successfully proved ( ~ ~ gensym2 -> gensym3 ) by backward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT Proof found
+OUT Work done 2 instructions executed 384
+OUT 
+#
+# Bad theorem in file, can't read expression to prove
+#
+IN --theorems test-theorems-1.txt --source test-source.txt
+ERR Parse nonexistent or ambiguous
+ERR Bad theorem in input theorem list
+ERR Could not read expression
+ERR 
+OUT expr> Proof found
+OUT Proof not found
+OUT PROOF_SUB: successfully proved ( ~ ~ gensym2 -> gensym3 ) by substitution theorem ( gensym4 \/ gensym5 )
+OUT PROOF_DET: successfully proved ( ~ ~ gensym2 -> gensym3 ) by detachment theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_FWD: successfully proved ( ~ ~ gensym2 -> gensym3 ) by forward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_BACK: successfully proved ( ~ ~ gensym2 -> gensym3 ) by backward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT Proof found
+OUT Work done 2 instructions executed 384
+OUT 
+#
+# Bad expression to prove (tries to read from user)
+#
+IN --prove (A\/A) --theorems /dev/null --source test-source.txt
+ERR Parse nonexistent or ambiguous
+ERR Could not parse expression
+ERR Could not read expression
+ERR 
+OUT expr> Proof found
+OUT Proof not found
+OUT PROOF_SUB: successfully proved ( ~ ~ gensym2 -> gensym3 ) by substitution theorem ( gensym4 \/ gensym5 )
+OUT PROOF_DET: successfully proved ( ~ ~ gensym2 -> gensym3 ) by detachment theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_FWD: successfully proved ( ~ ~ gensym2 -> gensym3 ) by forward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_BACK: successfully proved ( ~ ~ gensym2 -> gensym3 ) by backward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT Proof found
+OUT Work done 2 instructions executed 384
+OUT 
+#
+# OK
+#
+IN --prove p --theorems /dev/null --source test-source.txt
+OUT Proof found
+OUT Proof not found
+OUT PROOF_SUB: successfully proved ( ~ ~ gensym2 -> gensym3 ) by substitution theorem ( gensym4 \/ gensym5 )
+OUT PROOF_DET: successfully proved ( ~ ~ gensym2 -> gensym3 ) by detachment theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_FWD: successfully proved ( ~ ~ gensym2 -> gensym3 ) by forward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_BACK: successfully proved ( ~ ~ gensym2 -> gensym3 ) by backward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT Proof found
+OUT Work done 2 instructions executed 389
+OUT 
+#
+# OK (same as above)
+#
+IN --theorems /dev/null --source test-source.txt
+FIN p
+OUT expr> Proof found
+OUT Proof not found
+OUT PROOF_SUB: successfully proved ( ~ ~ gensym2 -> gensym3 ) by substitution theorem ( gensym4 \/ gensym5 )
+OUT PROOF_DET: successfully proved ( ~ ~ gensym2 -> gensym3 ) by detachment theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_FWD: successfully proved ( ~ ~ gensym2 -> gensym3 ) by forward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_BACK: successfully proved ( ~ ~ gensym2 -> gensym3 ) by backward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT Proof found
+OUT Work done 2 instructions executed 389
+OUT 
+#
+# OK
+#
+IN --theorems /dev/null --source test-source.txt
+FIN ~ ~ p
+OUT expr> Proof found
+OUT Proof not found
+OUT PROOF_SUB: successfully proved ( ~ ~ gensym2 -> gensym3 ) by substitution theorem ( gensym4 \/ gensym5 )
+OUT PROOF_DET: successfully proved ( ~ ~ gensym2 -> gensym3 ) by detachment theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_FWD: successfully proved ( ~ ~ gensym2 -> gensym3 ) by forward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_BACK: successfully proved ( ~ ~ gensym2 -> gensym3 ) by backward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT Proof found
+OUT Work done 2 instructions executed 387
+OUT 
+#
+# OK
+#
+IN --theorems /dev/null --source test-source.txt
+FIN ( p \/ ( q -> r ) )
+OUT expr> Proof found
+OUT Proof not found
+OUT PROOF_SUB: successfully proved ( ~ ~ gensym2 -> gensym3 ) by substitution theorem ( gensym4 \/ gensym5 )
+OUT PROOF_DET: successfully proved ( ~ ~ gensym2 -> gensym3 ) by detachment theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_FWD: successfully proved ( ~ ~ gensym2 -> gensym3 ) by forward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_BACK: successfully proved ( ~ ~ gensym2 -> gensym3 ) by backward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT Proof found
+OUT Work done 2 instructions executed 765
+OUT 
+#
+# OK, using theorem list and printing info
+#
+IN --prove p --theorems test-theorems-2.txt --info --source test-source.txt
+OUT Trying p
+OUT Starting theorem list:
+OUT ( A -> A )
+OUT ( A \/ ~ A )
+OUT End theorem list
+OUT Proof found
+OUT Proof not found
+OUT PROOF_SUB: successfully proved ( ~ ~ gensym2 -> gensym3 ) by substitution theorem ( gensym4 \/ gensym5 )
+OUT PROOF_DET: successfully proved ( ~ ~ gensym2 -> gensym3 ) by detachment theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_FWD: successfully proved ( ~ ~ gensym2 -> gensym3 ) by forward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_BACK: successfully proved ( ~ ~ gensym2 -> gensym3 ) by backward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT Proof found
+OUT Work done 2 instructions executed 389
+OUT 
+#
+# OK, using theorem list and printing info
+#
+IN --theorems test-theorems-2.txt --info --source test-source.txt
+FIN p
+OUT Starting theorem list:
+OUT ( A -> A )
+OUT ( A \/ ~ A )
+OUT End theorem list
+OUT expr> Proof found
+OUT Proof not found
+OUT PROOF_SUB: successfully proved ( ~ ~ gensym2 -> gensym3 ) by substitution theorem ( gensym4 \/ gensym5 )
+OUT PROOF_DET: successfully proved ( ~ ~ gensym2 -> gensym3 ) by detachment theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_FWD: successfully proved ( ~ ~ gensym2 -> gensym3 ) by forward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_BACK: successfully proved ( ~ ~ gensym2 -> gensym3 ) by backward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT Proof found
+OUT Work done 2 instructions executed 389
+OUT 
+#
+# OK, using theorem list and printing info (initially bad expression)
+#
+IN --theorems test-theorems-2.txt --info --source test-source.txt
+FIN pp
+FIN p
+OUT Starting theorem list:
+OUT ( A -> A )
+OUT ( A \/ ~ A )
+OUT End theorem list
+OUT expr> expr> Proof found
+OUT Proof not found
+OUT PROOF_SUB: successfully proved ( ~ ~ gensym2 -> gensym3 ) by substitution theorem ( gensym4 \/ gensym5 )
+OUT PROOF_DET: successfully proved ( ~ ~ gensym2 -> gensym3 ) by detachment theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_FWD: successfully proved ( ~ ~ gensym2 -> gensym3 ) by forward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT PROOF_BACK: successfully proved ( ~ ~ gensym2 -> gensym3 ) by backward-chain theorem ( gensym4 \/ gensym5 ) remaining-problem gensym6
+OUT Proof found
+OUT Work done 2 instructions executed 389
+OUT 
+ERR Parse nonexistent or ambiguous
+ERR Could not parse expression
+ERR 
+#
+# Test NAW, CWG, E, SEN
+#
+IN --source test-source-2.txt --theorems test-theorems-3.txt
+OUT PROOF_SUB: successfully proved ( A -> A ) by substitution theorem ( A -> A )
+OUT PROOF_SUB: successfully proved ( A -> ( A \/ B ) ) by substitution theorem ( A -> ( A \/ B ) )
+OUT Proof found
+OUT Work done 51 instructions executed 170
+OUT 
+#
+# Test tracing
+#
+IN --source test-source-3.txt --trace --prove p --theorems /dev/null
+OUT  0 Ex
+OUT    0 READ_PROBLEM
+OUT    1 PUT_MAIN_INTO_1
+OUT    2 SUBR 1
+OUT      0 FL   L 1
+OUT      1 FL   L 2
+OUT      2 NAH  1
+OUT      3 NAH  1
+OUT      4 A:  NAH  2
+OUT      5 -CH   1 2 - A
+OUT      4 A:  NAH  2
+OUT      5 -CH   1 2 - A
+OUT      6 BHN
+OUT    3 B    - - - A
+OUT    4 A:  WRITE_PROOF
+OUT Proof found
+OUT    5 STOP
+OUT Work done 0 instructions executed 16
+OUT 

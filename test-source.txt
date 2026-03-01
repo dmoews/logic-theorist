@@ -1,0 +1,302 @@
+#
+# Test program for the interpreter
+#
+
+! Ex
+    READ_PROBLEM
+    PUT_MAIN_INTO_1
+    WRITE_PROOF
+    WRITE_NO_PROOF
+    TTG  1 - - A
+    THJK 1 - - A
+    TTP  - - - A
+    TCPY 1 - - A
+    TCPZ - - - A
+    TPRT - - - A
+    STORE_1_AS_THEOREM
+    WRITE_PROOF
+    NAW
+    NAW
+    STOP
+A:  WRITE_NO_PROOF
+    STOP
+!
+
+# Test of arithmetic on G
+! TTG
+    FL   L 1
+    FL   L 3
+    NSGG 3 1
+    PE   1 2
+    NAG  1
+   -CGG  1 2 - F
+    NAG  2
+    CGG  1 2 - F
+    NAG  2
+    CGG  1 2 - F
+    NAG  3
+    NSGG 3 3
+    NAGG 1 3
+    NAGG 2 3
+    NSG  3
+    NSG  3
+   -TGG  3 - - F
+    NSG  3
+    TGG  3 - - F
+    BHN
+F:  BHB
+!
+
+# Test of arithmetic on H, J and K
+! THJK
+    FL   L 1
+    FL   L 2
+    NAH  1
+    NAH  1
+    NAH  2
+    NAH  2
+    NAH  2
+    ADDH 1 2
+    CH   1 2 - F
+    NAH  1
+    NAH  1
+    NAH  1
+   -CH   1 2 - F
+    NAJ  1
+    NAJ  1
+    NAJ  2
+    NAJ  2
+    NAJ  2
+    ADDJ 1 2
+    CJ   1 2 - F
+    NAJ  1
+    NAJ  1
+    NAJ  1
+   -CJ   1 2 - F
+    NAK  1
+    NAK  1
+   -CKG  1 2 - F
+    NAK  2
+    NAK  2
+    CKG  1 2 - F
+    NAK  2
+    CKG  1 2 - F
+    ADDK 1 2
+    CK   1 2 - F
+    NAK  1
+    NAK  1
+    NAK  1
+   -CK   1 2 - F
+    FL   L 3
+    CK   1 3 - F
+    PK   1 3
+   -CK   1 3 - F
+    BHN
+F:  BHB
+!
+
+# Add H(x) to H(y)
+! ADDH
+    FL   L 1
+B:  CH   L 1 - A
+    NAH  1
+    NAH  C
+    B    - - - B
+A:  BHN
+!
+
+# Add J(x) to J(y)
+! ADDJ
+    FL   L 1
+B:  CJ   L 1 - A
+    NAJ  1
+    NAJ  C
+    B    - - - B
+A:  BHN
+!
+
+# Add K(x) to K(y)
+! ADDK
+    FL   L 1
+B:  CK   L 1 - A
+    NAK  1
+    NAK  C
+    B    - - - B
+A:  BHN
+!
+
+# Test of manipulations on P
+! TTP
+    AM   1
+    PE   1 2
+    HAPL 2
+    PE   1 3
+    HAPR 3
+    PE   1 4
+    PE   1 5
+    PE   1 6
+    HAPP 2 4
+    HAPP 3 4
+    HAPP 2 6
+    HAPP 2 6
+    HAPP 6 4
+    HAPL 5
+   -CPS  4 5 - A
+    HAPR 5
+    CPS  4 5 - A
+    HAPL 5
+    CP   4 5 - A
+    HAPL 5
+   -CP   4 5 - A
+    HSPP 6 4
+    PE   1 5
+    HAPL 5
+    HAPR 5
+    CP   4 5 - B
+A:  BHB
+B:  BHN
+
+# Test of expression copying and comparison on X(x)
+! TCPY
+    PE   L 1
+    CPY  1 2
+    CMP  1 2 - F
+    PCv  1
+    PC-> 2
+   -CMP  1 2 - F
+    FM   1 1
+    FM   2 2
+    CMP  1 2 - F
+    FL   1 3
+    FL   2 4
+    CMP  3 4 - F
+    TB   1 - - G
+   -CMP  3 2 - F
+    TV   1 - - G
+    NAG  3
+    CMP  1 2 - F
+    S    3
+   -CMP  1 2 - F
+    NSG  3
+   -CMP  1 2 - F
+    S    3
+    CMP  1 2 - F
+G:  BHN
+F:  BHB
+!
+
+# Second test of expression copying and comparison
+! TCPZ
+    AM   1
+    AN   1
+    PV   1
+    S    1
+    CPY  1 2
+    CMP  1 2 - F
+    AM   3
+    AN   3
+    PV   3
+    S    3
+   -CMP  1 3 - F
+    TB   1 - - F
+   -TN   1 - - F
+    FL   1 3
+   -TB   3 - - F
+    TN   3 - - F
+    PF   2
+   -CMP  1 2 - F
+    PF   1
+    CMP  1 2 - F
+    PFB  1
+   -CMP  1 2 - F
+    PFB  2
+    CMP  1 2 - F
+    PU   1
+    PUB  2
+   -CMP  1 2 - F
+    PU   2
+    CMP  1 2 - F
+    BHN
+F:  BHB
+!
+
+# Copy expression XM(x) into new storage;
+# place (main element of) new expression into y
+! CPY
+    AA   2
+    FEF  L 1 - B
+A:  PE   1 3
+    PM   2 3
+    S    3
+    FEN  L 1 - A
+B:  FM   2 C
+    BHN
+!
+
+# Compare expressions X(x) and X(y); branch on inequality
+! CMP
+    CGG  L C - F
+    CGG  C L - F
+    TV   L - - A
+    TV   C - - F
+    B    - - - B
+A: -TV   C - - F
+B:  TF   L - - C
+    TF   C - - F
+    B    - - - D
+C: -TF   C - - F
+D:  TU   L - - E
+    TU   C - - F
+    B    - - - G
+E: -TU   C - - F
+G: -CC   L C - F
+   -CN   L C - F
+    TCv  L - - H
+    TC-> L - - H
+    BHN
+H:  FL   L 1
+    FL   C 2
+    CMP  1 2 - F
+    FR   L 1
+    FR   C 2
+    CMP  1 2 - F
+    BHN
+F:  BHB
+!
+
+# Test of proof step printing
+! TPRT
+    AM   1
+    PC-> 1
+    PM   1 2
+    HAPL 2
+    AN   2
+    PV   2
+    NAG  2
+    NAG  2
+    S    2
+    PM   1 3
+    HAPR 3
+    AN   3
+    PV   3
+    S    3
+    AM   4
+    PCv  4
+    PM   4 5
+    HAPL 5
+    AN   5
+    PV   5
+    S    5
+    PM   4 6
+    HAPR 6
+    AN   6
+    PV   6
+    S    6
+    AN   7
+    PV   7
+    PROOF_SUB 1 4
+    PROOF_DET 1 4 7
+    PROOF_FWD 1 4 7
+    PROOF_BACK 1 4 7
+    BHN
+!

@@ -1,0 +1,16 @@
+usage: logic.py [-h] [--prove EXPRESSION] [--source SOURCE]
+                [--theorems THEOREMS] [--info] [--trace]
+
+options:
+  -h, --help           show this help message and exit
+  --prove EXPRESSION   expression to prove (default: ask the user)
+  --source SOURCE      input file for source code (default: logic-
+                       routines.txt)
+  --theorems THEOREMS  input file for known axioms and theorems (default:
+                       theorem-list.txt)
+  --info               Print information about theorem list and expression to
+                       prove
+  --trace              Print out all instructions executed (very verbose)
+
+Run the IPL-I interpreter on the given source code with the given input list
+of theorems and axioms. The interpreter will try to run the routine 'Ex'.

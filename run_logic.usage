@@ -1,0 +1,11 @@
+usage: run_logic.py [-h] [--interp INTERP] [--source SOURCE] [--trace]
+
+options:
+  -h, --help       show this help message and exit
+  --interp INTERP  interpreter for source code (default: logic.py)
+  --source SOURCE  input file for source code (default: logic-routines.txt)
+  --trace          Print out all instructions executed (very verbose)
+
+Run logic.py or some other program successively to try to prove each of the
+theorems in pm-theorems.txt, allowing it to use, for each theorem, all of the
+previous theorems in pm-theorems.txt, as well as the axioms in pm-axioms.txt.
