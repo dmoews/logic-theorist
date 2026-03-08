@@ -47,8 +47,8 @@ by the theorems *2.05 or *2.06 in _Principia Mathematica_.
 
 ## About the code
 
-The runnable Python files here are `logic.py`, `run_logic.py` and `analyze_output.py`.  They
-will all print basic usage information when invoked with the `--help` option.  `logic.py` is
+The Python files meant to be run directly here are `logic.py`, `run_logic.py`, and `analyze_output.py`.
+They will all print basic usage information when invoked with the `--help` option.  `logic.py` is
 the interpreter for the IPL-I abstract machine.  `analyze_output.py` is intended to extract the
 proof found, if any, from the output printed by `logic.py`, since there was no provision to
 do that in the provided IPL-I source code.  It's best to use it with the `--info` option of
@@ -62,7 +62,7 @@ all axioms and all previous theorems from *2, whether it managed to prove them o
 * IPL-I source code:
     * `logic-routines.txt` — IPL-I source code for the Logic Theory Machine, revised so as to be runnable
     * `orig-logic-routines.txt` — Original IPL-I source code for the Logic Theory Machine as printed in [7]; labels, opcodes and operands only
-    * `transcription.txt` — rough transcription of all source code as printed in [7], including comments
+    * `transcription.txt` — transcription of all source code as printed in [7], including comments
 * _Principia Mathematica_:
     * `pm-axioms.txt` — The five propositional logic axioms from *1 in _Principia Mathematica_
     * `pm-theorems.txt` — The theorems from *2 in _Principia Mathematica_
@@ -78,6 +78,7 @@ all axioms and all previous theorems from *2, whether it managed to prove them o
     * `analyze_output.test`, `analyze_output.test-input`, `analyze_output.usage` — tests for `analyze_output.py`
     * `logic.test`, `test-source.txt`, `test-source-2.txt`, `test-source-3.txt`, `test-theorems-1.txt`, `test-theorems-2.txt`, `test-theorems-3.txt`, `logic.usage` — tests for `logic.py`
     * `run_logic.test`, `say-hi.py`, `run_logic.usage` — tests for `run_logic.py`
+    * `verify.py` — check consistency of the source code in `orig-logic-routines.txt` with that in `transcription.txt`
 
 ## References
 

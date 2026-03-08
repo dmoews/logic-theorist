@@ -136,7 +136,7 @@ G:  PROOF_SUB L 3
 # There is a problem here when copying the new
 # subproblem from working memory 5 to
 # working memory 6: although SXM copies
-# the address of a new storage location into
+# the address of a new storage location into working
 # memory 6, it does not load the main element of
 # this location into the memory.  This causes
 # problems when calling MSb.  To fix this, the
